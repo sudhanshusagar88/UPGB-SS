@@ -418,7 +418,7 @@ function redownloadHistoryPDF(recordId){
   window.removeEventListener('afterprint',restore);
  };
  window.addEventListener('afterprint',restore);
- window.print();
+ Native.printPage();
  // Fallback for browsers that do not fire afterprint reliably.
  setTimeout(restore,2000);
 }
@@ -465,7 +465,7 @@ function generatePDF(){
  setSecurityFields('Capturing location…');
  if(!navigator.geolocation||!window.isSecureContext){
   setSecurityFields('Location not available (open on HTTPS and allow browser location access)');
-  window.print();
+  Native.printPage();
   return;
  }
  navigator.geolocation.getCurrentPosition(
@@ -473,7 +473,7 @@ function generatePDF(){
    const loc={latitude:pos.coords.latitude,longitude:pos.coords.longitude,accuracy:pos.coords.accuracy,capturedAt:new Date().toISOString()};
    sessionStorage.setItem('upgbdp_location',JSON.stringify(loc));
    setSecurityFields(formatLocation(pos));
-   window.print();
+   Native.printPage();
   },
   err=>{
    let reason='Location unavailable';
@@ -481,7 +481,7 @@ function generatePDF(){
    if(err.code===err.TIMEOUT)reason='Location request timed out';
    if(err.code===err.POSITION_UNAVAILABLE)reason='Device location unavailable';
    setSecurityFields(reason+'; PDF generated without coordinates');
-   window.print();
+   Native.printPage();
   },
   {enableHighAccuracy:true,timeout:25000,maximumAge:0}
  );
